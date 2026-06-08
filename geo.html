@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Generative Engine Optimization (GEO) — Spiral Lab</title>
+<meta name="description" content="Spiral Lab's Generative Engine Optimization (GEO) gets your brand cited inside ChatGPT, Perplexity, and Google AI Overviews. We combine answer-first content, JSON-LD structured data, off-site authority, and citation tracking — the techniques AI search engines actually reward.">
+<meta name="theme-color" content="#F2F5EE">
+<link rel="icon" href="assets/spirallab-icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Inline icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-arrow" viewBox="0 0 16 16"><path d="M3 8h10m0 0L9 4m4 4l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M20 20l-4.2-4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M11 8.2v5.6M8.2 11h5.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-network" viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="18" cy="6" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="18" r="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M7.8 7.8l2.4 8.4M16.2 7.8l-2.4 8.4M8.5 6h7" stroke="currentColor" stroke-width="1.4"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5" stroke="currentColor" stroke-width="1.6" fill="none"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6" stroke="currentColor" stroke-width="1.6" fill="none"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 015.5 4h13A1.5 1.5 0 0120 5.5v9a1.5 1.5 0 01-1.5 1.5H9l-4 4v-4H5.5A1.5 1.5 0 014 14.5v-9z" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M7 15l3-4 4 3 5-7" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 40 40"><path d="M20 4l13 5v8c0 8.5-5.5 16-13 19-7.5-3-13-10.5-13-19V9l13-5z" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linejoin="round"/><path d="M14 20l4 4 8-8" stroke="currentColor" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3v6M12 15v6M3 12h6M15 12h6M5.5 5.5l4 4M14.5 14.5l4 4M5.5 18.5l4-4M14.5 9.5l4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M4 4h4v16H4zM6 2.5a2 2 0 110 4 2 2 0 010-4zM10 8h4v2c.7-1.3 2.2-2.4 4-2.4 4 0 5 2.6 5 6V20h-4v-5.6c0-1.4-.4-2.4-1.8-2.4-1.4 0-2.2 1-2.2 2.4V20h-4V8z" fill="currentColor"/></symbol>
+    <symbol id="i-twitter" viewBox="0 0 24 24"><path d="M18 3h3.3l-7.3 8.3L22 21h-6.6l-5.2-6.8L4 21H1l7.8-9L1 3h6.7l4.7 6.2L18 3zm-1.2 16h1.8L7.3 4.9H5.4L16.8 19z" fill="currentColor"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.4-3.2H14V7.7c0-.9.3-1.6 1.7-1.6h1.6V3.2c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H8v3.2h2.6V21H14z" fill="currentColor"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6" fill="none"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></symbol>
+  </defs>
+</svg>
+
+<div class="hero-region">
+
+<header class="header">
+  <nav class="nav" aria-label="Primary">
+    <a href="index.html" aria-label="Spiral Lab home" class="nav-brand">
+      <img src="assets/spirallab-icon.svg" alt="" class="brand-mark" width="26" height="26" aria-hidden="true">
+      <span>Spiral Lab</span>
+    </a>
+    <div class="nav-links">
+      <a href="services.html" class="nav-link">Capabilities</a>
+      <a href="services.html#case-studies" class="nav-link">Work</a>
+      <a href="index.html#why" class="nav-link">Why us</a>
+      <a href="faq.html" class="nav-link">FAQ</a>
+    </div>
+    <div class="nav-actions">
+      <a href="mailto:jawwad@spirallab.co?subject=GEO%20audit" class="nav-cta">
+        Get in touch
+        <svg><use href="#i-arrow"/></svg>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
+    </div>
+  </nav>
+  <div class="nav-menu" id="nav-menu">
+    <a href="services.html">Capabilities</a>
+    <a href="services.html#case-studies">Work</a>
+    <a href="index.html#why">Why us</a>
+    <a href="faq.html">FAQ</a>
+    <a href="mailto:jawwad@spirallab.co?subject=GEO%20audit" class="nav-menu-cta">Get in touch</a>
+  </div>
+</header>
+
+<section class="page">
+  <div class="container hero">
+    <div class="eyebrow-section">Generative Engine Optimization</div>
+    <h1 class="display display-xxl">
+      <span class="brk">Be the answer AI gives.</span>
+      <span class="brk"><em>Not the link it skips.</em></span>
+    </h1>
+    <p class="hero-sub">
+      Your customers now ask ChatGPT, Perplexity, and Google's AI Overviews before they ever reach a list of blue links. GEO gets your brand <strong>cited inside those answers</strong> — with the technical foundations, answer‑first content, and authority signals that generative engines actually reward.
+    </p>
+    <div class="hero-cta-row">
+      <a class="btn btn-primary" href="mailto:jawwad@spirallab.co?subject=GEO%20audit">Book a GEO audit <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="services.html">Browse capabilities</a>
+    </div>
+  </div>
+</section>
+
+</div><!-- /.hero-region -->
+
+<main>
+
+<!-- SEO vs GEO -->
+<section class="page section" id="what">
+  <div class="container split">
+    <div>
+      <div class="eyebrow-section">The shift</div>
+      <h2 class="display display-xl">SEO gets you clicked.<br><em>GEO gets you quoted.</em></h2>
+      <p class="lead">Traditional search hands users a list of links and lets them choose. Generative engines do the choosing — they synthesise one conversational answer from many sources and name the few they trust. Being inside that answer is the new front page.</p>
+      <p class="lead">GEO doesn't replace SEO; it extends it into the AI discovery layer. The crawlable, authoritative foundation you built for Google is exactly what these engines retrieve from — we tune it for how language models read, rank, and cite.</p>
+    </div>
+    <div class="split-image" aria-hidden="true">
+      <div class="split-image-grid"></div>
+      <div class="split-image-content">
+        <div class="split-tag">The new front page</div>
+        <div class="split-figure">Cited, not <em>crawled.</em></div>
+        <div class="split-figure-sub">ChatGPT · Perplexity · Gemini · Google AI Overviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW AI BUILDS AN ANSWER -->
+<section class="page section why">
+  <div class="container">
+    <div class="eyebrow-section">How an AI answer is built</div>
+    <h2 class="display display-xl">Three stages. <em>We tune every one.</em></h2>
+    <div class="why-grid">
+      <div class="why-item">
+        <div class="why-icon"><svg><use href="#i-network"/></svg></div>
+        <h5>Query fan‑out</h5>
+        <p>The engine breaks one question into several sub‑queries and searches each separately. We make sure you surface across the whole cluster — not just the head term.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg><use href="#i-database"/></svg></div>
+        <h5>Retrieval (RAG)</h5>
+        <p>Live web and index results are pulled in to ground the response. We keep you fast, crawlable, and Bing‑indexed so you're in the candidate set.</p>
+      </div>
+      <div class="why-item">
+        <div class="why-icon"><svg><use href="#i-message"/></svg></div>
+        <h5>Synthesis &amp; citation</h5>
+        <p>The model writes one answer and cites the sources it trusted most. Answer‑first structure, data, and clear claims make yours the easiest to quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT WE DO -->
+<section class="page section" id="services">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-section">What we do</div>
+        <h2 class="display display-xl">A full‑stack <em>GEO program.</em></h2>
+      </div>
+      <p class="section-lead">Not a checklist of tricks — the same production discipline we bring to AI systems, pointed at AI search visibility. Audited, measured, and tuned engine by engine.</p>
+    </div>
+
+    <div class="services-grid">
+      <div class="svc-card">
+        <span class="svc-num">01</span>
+        <div class="svc-icon"><svg><use href="#i-search"/></svg></div>
+        <h3 class="svc-title">GEO audit &amp; baseline</h3>
+        <p class="svc-blurb">We test 15–25 buying‑intent prompts across ChatGPT, Perplexity, and Gemini to map where you're cited and where competitors win.</p>
+        <dl><dt>Prompts</dt><dd>15–25</dd><dt>Engines</dt><dd>3+</dd><dt>Output</dt><dd>Gap report</dd></dl>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">02</span>
+        <div class="svc-icon"><svg><use href="#i-message"/></svg></div>
+        <h3 class="svc-title">Answer‑first content</h3>
+        <p class="svc-blurb">Front‑loaded answers, TL;DRs, and claims backed by data and quotes — restructured the way retrieval models actually read a page.</p>
+        <dl><dt>Format</dt><dd>Answer‑first</dd><dt>Lift</dt><dd>+30–40%*</dd><dt>Adds</dt><dd>TL;DR · Q&amp;A</dd></dl>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">03</span>
+        <div class="svc-icon"><svg><use href="#i-database"/></svg></div>
+        <h3 class="svc-title">Structured data</h3>
+        <p class="svc-blurb">FAQPage and Article JSON‑LD so your question‑answer pairs are machine‑readable and ready to be lifted as citations.</p>
+        <dl><dt>Schema</dt><dd>JSON‑LD</dd><dt>Types</dt><dd>FAQ · Article</dd><dt>Result</dt><dd>Citation‑ready</dd></dl>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">04</span>
+        <div class="svc-icon"><svg><use href="#i-shield"/></svg></div>
+        <h3 class="svc-title">Authority &amp; citations</h3>
+        <p class="svc-blurb">Off‑site mentions in the publications AI engines trust — founder bylines, expert commentary, and original data studies.</p>
+        <dl><dt>Signals</dt><dd>Off‑site</dd><dt>Focus</dt><dd>Trusted pubs</dd><dt>Method</dt><dd>Relationships</dd></dl>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">05</span>
+        <div class="svc-icon"><svg><use href="#i-chart"/></svg></div>
+        <h3 class="svc-title">Measurement</h3>
+        <p class="svc-blurb">Citation frequency, share‑of‑voice versus competitors, and AI referral traffic in GA4 — tracked continuously, not guessed.</p>
+        <dl><dt>Metrics</dt><dd>Citations · SOV</dd><dt>Source</dt><dd>GA4</dd><dt>Cadence</dt><dd>Weekly</dd></dl>
+      </div>
+      <div class="svc-card">
+        <span class="svc-num">06</span>
+        <div class="svc-icon"><svg><use href="#i-network"/></svg></div>
+        <h3 class="svc-title">Technical foundations</h3>
+        <p class="svc-blurb">Crawlable, fast, and Bing‑indexed — the SEO substrate that AI retrieval still depends on, fixed before anything else.</p>
+        <dl><dt>Index</dt><dd>Bing · Google</dd><dt>Base</dt><dd>SEO‑solid</dd><dt>Speed</dt><dd>Core Web Vitals</dd></dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="page section-tight">
+  <div class="container">
+    <div class="analytical">
+      <div class="analytical-text">
+        <div class="eyebrow-section">Why now</div>
+        <h3 class="display display-lg">AI search already answers a double‑digit share of queries — and the curve is <em>steep.</em></h3>
+        <p>As of Q1 2026, generative engines handle an estimated 12–18% of English‑language informational queries — up from under 2% a year earlier. Gartner projects traditional search volume will fall around 25% by 2026 as users shift to AI assistants. ChatGPT alone now reaches 800M+ weekly users.</p>
+        <p>Getting cited matters even without a click — people act on the recommendation directly. And only about 11% of domains are cited by both ChatGPT and Perplexity, so each engine needs its own play. The window to establish authority is open now.</p>
+      </div>
+      <div class="analytical-media" aria-hidden="true">
+        <div class="media-grid"></div>
+        <div class="media-stats">
+          <div class="big"><em>+30–40%</em></div>
+          <div class="meta">Visibility lift from GEO techniques · Princeton GEO study, KDD 2024</div>
+        </div>
+        <div class="stamp">Get<br>cited.</div>
+      </div>
+    </div>
+    <p style="margin:18px auto 0; max-width:1280px; font-family:var(--font-mono); font-size:11px; letter-spacing:0.04em; color:var(--ink-muted); line-height:1.6;">*Visibility lift measured across 10,000 queries in the peer‑reviewed Princeton GEO study (KDD 2024). Adoption and traffic figures: Gartner and industry research, 2026 — estimates vary by source and engine.</p>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="page section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <div class="eyebrow-section">How we engage</div>
+        <h2 class="display display-xl">Audit. Optimize. <em>Measure.</em></h2>
+      </div>
+      <p class="section-lead">A short, instrumented program with a written deliverable at every step. Most brands see measurable citation lift within 4–8 weeks of deploying the foundations.</p>
+    </div>
+    <div class="process-grid">
+      <div class="process-step">
+        <h5>Audit</h5>
+        <p>Baseline your citation share across ChatGPT, Perplexity, and Gemini. Map the buying‑intent prompts that matter and where competitors are winning.</p>
+        <span class="pill-tag">2 weeks</span>
+      </div>
+      <div class="process-step">
+        <h5>Optimize</h5>
+        <p>Restructure content answer‑first, ship JSON‑LD schema, fix technical foundations, and start building off‑site authority signals.</p>
+        <span class="pill-tag">4–8 weeks</span>
+      </div>
+      <div class="process-step">
+        <h5>Measure &amp; iterate</h5>
+        <p>Track citation frequency, share‑of‑voice, and AI referral traffic. Double down on what gets quoted; retire what doesn't.</p>
+        <span class="pill-tag">Ongoing</span>
+      </div>
+      <div class="process-step">
+        <h5>Report</h5>
+        <p>A monthly read on where you're cited, how you compare, and what moved — in plain language your leadership can act on.</p>
+        <span class="pill-tag">Monthly</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="page section" id="contact">
+  <div class="container">
+    <div class="cta-banner">
+      <div class="cta-grid-bg"></div>
+      <div class="cta-eyebrow">Generative Engine Optimization</div>
+      <h2 class="display display-xl">
+        <span class="brk">Ready to get</span>
+        <span class="brk"><em>cited?</em></span>
+      </h2>
+      <p>Send us 5–10 prompts your customers ask AI. We'll run them through ChatGPT, Perplexity, and Gemini and send back a free snapshot of where you stand — and where you could.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="mailto:jawwad@spirallab.co?subject=GEO%20audit">Book a GEO audit <svg width="14" height="14"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-outline-inverse" href="faq.html">Read the FAQ</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-contact">
+      <a href="mailto:jawwad@spirallab.co" class="email">jawwad@spirallab.co</a>
+      <div class="row"><span class="label">Phone</span><p><a href="tel:+923045480586">+92 304 548 0586</a></p></div>
+      <div class="row"><span class="label">Studio</span><p>Lahore, Punjab, Pakistan</p></div>
+      <div class="row"><span class="label">Working hours</span><p>Mon – Fri · 10:00a – 7:00p PKT<br>UTC+5 · overlaps EU mornings &amp; US evenings</p></div>
+      <div class="row"><span class="label">Response time</span><p>Within 24 hours · weekdays</p></div>
+      <div class="footer-socials">
+        <a href="https://www.linkedin.com/company/spiral-lab1/" aria-label="LinkedIn"><svg><use href="#i-linkedin"/></svg></a>
+        <a href="https://x.com/spirallab1" aria-label="Twitter / X"><svg><use href="#i-twitter"/></svg></a>
+        <a href="https://www.facebook.com/profile.php?id=61579846557371" aria-label="Facebook"><svg><use href="#i-facebook"/></svg></a>
+        <a href="https://www.instagram.com/spirallab.official/" aria-label="Instagram"><svg><use href="#i-instagram"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-brand">
+      <span class="footer-wordmark"><img src="assets/spirallab-icon.svg" alt="" class="brand-mark brand-mark--sm" width="22" height="22" aria-hidden="true">Spiral Lab</span>
+    </div>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="services.html">Capabilities</a>
+      <a href="services.html#case-studies">Work &amp; Case Studies</a>
+      <a href="services.html#engagement">Engagement Models</a>
+      <a href="faq.html">FAQ</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-disclaimer">
+    <div class="footer-disclaimer-grid">
+      <div>
+        <div class="heading">Confidentiality &amp; IP</div>
+        <p>Spiral Lab operates as a confidential engineering partner. All client work is covered by mutual NDA — metrics and case studies are anonymized or published with explicit client permission. Code, weights, and model artifacts are work‑for‑hire — owned by the client.</p>
+      </div>
+      <div class="footer-disclaimer-legal">
+        <a href="#">MSA</a>
+        <a href="#">Privacy</a>
+        <a href="#">Security</a>
+        <a href="#">DPA</a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>© 2026 Spiral Lab. All rights reserved.</span>
+      <div class="legal">
+        <span>Lahore, PK</span>
+        <span>Serving teams in EU · US · MENA</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const footer = document.querySelector('.footer');
+  const setFooterH = () => {
+    if (!footer) return;
+    document.documentElement.style.setProperty('--footer-h', footer.offsetHeight + 'px');
+  };
+  setFooterH();
+  window.addEventListener('load', setFooterH);
+  window.addEventListener('resize', setFooterH);
+  if ('ResizeObserver' in window && footer) new ResizeObserver(setFooterH).observe(footer);
+
+  const revealEls = document.querySelectorAll('main > section, .services-grid .svc-card, .why-grid .why-item, .process-grid .process-step');
+  revealEls.forEach((el, i) => {
+    el.classList.add('reveal');
+    const stagger = i % 4;
+    if (stagger > 0) el.classList.add('delay-' + stagger);
+  });
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -40px 0px', threshold: 0.01 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+  }
+
+  const hdr = document.querySelector('.header');
+  if (hdr) {
+    let ticking = false;
+    const update = () => {
+      hdr.classList.toggle('is-scrolled', window.scrollY > 8);
+      ticking = false;
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { requestAnimationFrame(update); ticking = true; }
+    }, { passive: true });
+    update();
+  }
+
+  // Mobile menu toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  if (navToggle && hdr) {
+    const setMenu = (open) => {
+      hdr.classList.toggle('menu-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    navToggle.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
+    if (navMenu) navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 900) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+  }
+})();
+</script>
+</body>
+</html>

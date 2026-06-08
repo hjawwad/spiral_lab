@@ -213,11 +213,8 @@ img, svg { display: block; max-width: 100%; }
 .header {
   position: sticky; top: 0; z-index: 50;
   padding: 18px 16px 0;
-  transition: padding 220ms var(--ease-std);
 }
 @media (min-width: 768px) { .header { padding: 24px 40px 0; } }
-.header.is-scrolled { padding-top: 10px; }
-@media (min-width: 768px) { .header.is-scrolled { padding-top: 14px; } }
 
 .nav {
   display: flex; align-items: center; justify-content: space-between;
@@ -233,26 +230,18 @@ img, svg { display: block; max-width: 100%; }
   gap: 12px;
   box-shadow: 0 1px 0 rgba(255,255,255,0.5) inset, 0 8px 24px -16px rgba(14,42,47,0.10);
   transition:
-    max-width 220ms var(--ease-std),
-    height 220ms var(--ease-std),
-    padding 220ms var(--ease-std),
-    box-shadow 200ms ease,
-    background-color 180ms ease,
-    border-color 180ms ease;
-  will-change: max-width, height, padding;
+    box-shadow 240ms ease,
+    background-color 240ms ease,
+    border-color 240ms ease;
+  will-change: background-color, box-shadow;
 }
 @media (min-width: 768px) { .nav { padding: 8px 8px 8px 26px; height: 68px; } }
 
+/* Scrolled state: paint-only transition (no layout) keeps it buttery-smooth */
 .header.is-scrolled .nav {
-  max-width: 780px;
-  height: 56px;
-  padding: 6px 6px 6px 20px;
   background: rgba(255, 255, 255, 0.94);
   border-color: rgba(14, 42, 47, 0.10);
   box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 16px 36px -18px rgba(14,42,47,0.22);
-}
-@media (min-width: 768px) {
-  .header.is-scrolled .nav { height: 60px; padding: 6px 8px 6px 22px; }
 }
 
 .nav-brand {
@@ -263,23 +252,17 @@ img, svg { display: block; max-width: 100%; }
   font-weight: 500;
   letter-spacing: -0.005em;
   color: var(--ink-primary);
-  transition: font-size 220ms var(--ease-std);
 }
-.header.is-scrolled .nav-brand { font-size: 16.5px; }
 .nav-brand .dot {
   width: 9px; height: 9px; border-radius: 50%;
   background: var(--lime);
   box-shadow: 0 0 0 0 rgba(127, 217, 68, 0.55);
   animation: dot-pulse 2.6s ease-out infinite;
-  transition: width 220ms var(--ease-std), height 220ms var(--ease-std);
 }
-.header.is-scrolled .nav-brand .dot { width: 8px; height: 8px; }
 .nav-brand .brand-mark {
   width: 26px; height: 26px;
   display: block; flex-shrink: 0;
-  transition: width 220ms var(--ease-std), height 220ms var(--ease-std);
 }
-.header.is-scrolled .nav-brand .brand-mark { width: 23px; height: 23px; }
 .footer-wordmark .brand-mark { display: inline-block; vertical-align: middle; }
 .brand-mark--sm { width: 22px; height: 22px; }
 @keyframes dot-pulse {
@@ -297,10 +280,9 @@ img, svg { display: block; max-width: 100%; }
   color: var(--ink-secondary);
   border-radius: var(--r-full);
   letter-spacing: -0.005em;
-  transition: color 140ms ease, background-color 140ms ease, padding 220ms var(--ease-std), font-size 220ms;
+  transition: color 140ms ease, background-color 140ms ease;
 }
 .nav-link:hover { color: var(--ink-primary); background: rgba(14,42,47,0.05); }
-.header.is-scrolled .nav-link { padding: 7px 12px; font-size: 14px; }
 
 .nav-actions { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
 .nav-cta {
@@ -311,14 +293,86 @@ img, svg { display: block; max-width: 100%; }
   border-radius: var(--r-full);
   background: var(--ink-primary);
   color: var(--ink-inverse);
-  transition: background-color 140ms ease, padding 220ms var(--ease-std), font-size 220ms;
+  transition: background-color 140ms ease;
   cursor: pointer; border: 0;
   white-space: nowrap;
 }
 .nav-cta:hover { background: var(--green-dark); }
 .nav-cta svg { width: 14px; height: 14px; transition: transform 140ms ease; }
 .nav-cta:hover svg { transform: translateX(2px); }
-.header.is-scrolled .nav-cta { padding: 9px 16px; font-size: 14px; }
+
+/* ── Mobile menu (hamburger + dropdown) ───────────────────── */
+.nav-toggle {
+  display: none;
+  width: 42px; height: 42px;
+  align-items: center; justify-content: center;
+  border-radius: var(--r-full);
+  background: rgba(14,42,47,0.05);
+  color: var(--ink-primary);
+  flex-shrink: 0;
+  transition: background-color 140ms ease;
+}
+.nav-toggle:hover { background: rgba(14,42,47,0.10); }
+@media (max-width: 899px) { .nav-toggle { display: inline-flex; } }
+.nav-toggle-bars { position: relative; width: 18px; height: 2px; }
+.nav-toggle-bars,
+.nav-toggle-bars::before,
+.nav-toggle-bars::after {
+  display: block;
+  width: 18px; height: 2px; border-radius: 2px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-std), opacity 140ms ease, background-color 140ms;
+}
+.nav-toggle-bars::before,
+.nav-toggle-bars::after { content: ""; position: absolute; left: 0; }
+.nav-toggle-bars::before { top: -6px; }
+.nav-toggle-bars::after  { top: 6px; }
+.header.menu-open .nav-toggle-bars { background: transparent; }
+.header.menu-open .nav-toggle-bars::before { transform: translateY(6px) rotate(45deg); }
+.header.menu-open .nav-toggle-bars::after  { transform: translateY(-6px) rotate(-45deg); }
+
+.nav-menu {
+  position: absolute;
+  left: 16px; right: 16px;
+  top: calc(100% - 4px);
+  display: flex; flex-direction: column;
+  gap: 2px;
+  padding: 10px;
+  background: rgba(255,255,255,0.97);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+          backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(14,42,47,0.10);
+  border-radius: var(--r-2xl);
+  box-shadow: 0 20px 44px -22px rgba(14,42,47,0.35);
+  opacity: 0; transform: translateY(-8px);
+  pointer-events: none;
+  transition: opacity 200ms var(--ease-std), transform 200ms var(--ease-std);
+  z-index: 60;
+}
+@media (min-width: 768px) { .nav-menu { left: 40px; right: 40px; } }
+.header.menu-open .nav-menu { opacity: 1; transform: none; pointer-events: auto; }
+.nav-menu a {
+  padding: 12px 14px;
+  border-radius: var(--r-lg);
+  font-size: 15px; font-weight: 500;
+  color: var(--ink-primary);
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background-color 140ms ease, color 140ms ease;
+}
+.nav-menu a:hover { background: rgba(14,42,47,0.05); }
+.nav-menu a.nav-menu-cta {
+  margin-top: 4px;
+  background: var(--ink-primary); color: var(--ink-inverse);
+  justify-content: center;
+}
+.nav-menu a.nav-menu-cta:hover { background: var(--green-dark); }
+@media (min-width: 900px) {
+  .nav-menu { display: none; }
+  .nav-toggle { display: none; }
+}
+@media (max-width: 559px) {
+  .nav-actions .nav-cta { display: none; }
+}
 
 /* ── Buttons ───────────────────────────────────────────────── */
 
