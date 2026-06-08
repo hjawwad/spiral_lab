@@ -436,11 +436,11 @@ img, svg { display: block; max-width: 100%; }
 
 .hero {
   text-align: center;
-  padding-block: 60px 36px;
+  padding-block: clamp(72px, 8vw, 124px) 36px;
   max-width: 920px;
   margin: 0 auto;
 }
-@media (min-width: 1024px) { .hero { padding-block: 90px 56px; } }
+@media (min-width: 1024px) { .hero { padding-bottom: 56px; } }
 .hero .pill {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 14px 6px 10px;
