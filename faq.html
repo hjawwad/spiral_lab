@@ -6,6 +6,7 @@
 <title>FAQ — Spiral Lab</title>
 <meta name="description" content="Common questions about working with Spiral Lab — engagement models, pricing, timelines, security, and what happens after launch.">
 <meta name="theme-color" content="#F2F5EE">
+<link rel="icon" href="assets/spirallab-icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -41,8 +42,18 @@
         Get in touch
         <svg><use href="#i-arrow"/></svg>
       </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+      </button>
     </div>
   </nav>
+  <div class="nav-menu" id="nav-menu">
+    <a href="services.html">Capabilities</a>
+    <a href="services.html#case-studies">Work</a>
+    <a href="index.html#why">Why us</a>
+    <a href="faq.html">FAQ</a>
+    <a href="mailto:jawwad@spirallab.co" class="nav-menu-cta">Get in touch</a>
+  </div>
 </header>
 
 <section class="page section faq">
@@ -188,7 +199,6 @@
     </div>
     <div class="footer-brand">
       <span class="footer-wordmark"><img src="assets/spirallab-icon.svg" alt="" class="brand-mark brand-mark--sm" width="22" height="22" aria-hidden="true">Spiral Lab</span>
-      <span class="footer-wordmark-sub">AI systems · Engineered to ship</span>
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <a href="services.html">Capabilities</a>
@@ -253,6 +263,21 @@
       if (!ticking) { requestAnimationFrame(update); ticking = true; }
     }, { passive: true });
     update();
+  }
+
+  // Mobile menu toggle
+  const navToggle = document.querySelector('.nav-toggle');
+  const navMenu = document.getElementById('nav-menu');
+  if (navToggle && hdr) {
+    const setMenu = (open) => {
+      hdr.classList.toggle('menu-open', open);
+      navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    };
+    navToggle.addEventListener('click', () => setMenu(!hdr.classList.contains('menu-open')));
+    if (navMenu) navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('resize', () => { if (window.innerWidth >= 900) setMenu(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   }
 })();
 </script>
