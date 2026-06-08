@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <defs>
+    <linearGradient id="r-cyl" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%"  stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE5D2"/>
+    </linearGradient>
+    <linearGradient id="r-cyl-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#B8E0A8"/>
+      <stop offset="100%" stop-color="#DCE5D2"/>
+    </linearGradient>
+    <filter id="r-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <g stroke="#0E2A2F" stroke-width="0.4" opacity="0.06">
+    <path d="M0 35 H240 M0 70 H240 M0 105 H240"/>
+    <path d="M48 0 V140 M96 0 V140 M144 0 V140 M192 0 V140"/>
+  </g>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.5" letter-spacing="1" fill="#0E2A2F" opacity="0.6">
+    <text x="12" y="14">rag.pipeline ▸ k=5</text>
+    <text x="228" y="14" text-anchor="end" fill="#2A7A5C">97.1% RECALL</text>
+  </g>
+
+  <!-- Vector DB cylinder (left) -->
+  <g transform="translate(20 26)">
+    <ellipse cx="32" cy="0" rx="26" ry="7" fill="url(#r-cyl)" stroke="#0E2A2F" stroke-width="0.9"/>
+    <path d="M6 0 V58" stroke="#0E2A2F" stroke-width="0.9" fill="none"/>
+    <path d="M58 0 V58" stroke="#0E2A2F" stroke-width="0.9" fill="none"/>
+    <path d="M6 58 a26 7 0 0 0 52 0" stroke="#0E2A2F" stroke-width="0.9" fill="url(#r-cyl-side)"/>
+    <path d="M6 19 a26 7 0 0 0 52 0" stroke="#0E2A2F" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <path d="M6 38 a26 7 0 0 0 52 0" stroke="#0E2A2F" stroke-width="0.6" fill="none" opacity="0.45"/>
+    <!-- Embedding dots -->
+    <g fill="#2A7A5C">
+      <circle cx="18" cy="12" r="1.4"/>
+      <circle cx="42" cy="14" r="1.4"/>
+      <circle cx="28" cy="32" r="1.4"/>
+      <circle cx="44" cy="30" r="1.4"/>
+      <circle cx="22" cy="50" r="1.4"/>
+      <circle cx="38" cy="52" r="1.4"/>
+    </g>
+    <text x="32" y="76" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="5.5" letter-spacing="1" fill="#0E2A2F" opacity="0.55">2.4M VEC</text>
+  </g>
+
+  <!-- Connector with traffic -->
+  <g stroke="#2A7A5C" stroke-width="0.9" fill="none">
+    <path d="M82 60 H132" stroke-dasharray="3 3" opacity="0.7"/>
+    <circle cx="82" cy="60" r="2" fill="#2A7A5C"/>
+    <path d="M130 56 L136 60 L130 64"/>
+  </g>
+  <circle r="1.6" fill="#7FD944" filter="url(#r-glow)">
+    <animateMotion dur="2s" repeatCount="indefinite" path="M82 60 H132"/>
+  </circle>
+
+  <!-- LLM context card (right) -->
+  <g transform="translate(138 22)">
+    <rect x="0" y="0" width="84" height="88" rx="7" fill="#FFFFFF" stroke="#0E2A2F" stroke-width="1"/>
+    <rect x="0" y="0" width="84" height="14" rx="7" fill="#0E2A2F"/>
+    <rect x="0" y="7" width="84" height="7" fill="#0E2A2F"/>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="5.5" letter-spacing="1.2" fill="#7FD944">
+      <text x="6" y="10">LLM.CTX</text>
+      <text x="78" y="10" text-anchor="end" opacity="0.75">k=5</text>
+    </g>
+    <!-- Citation rows -->
+    <g stroke="#0E2A2F" stroke-width="0.6" opacity="0.55">
+      <path d="M10 26 H68"/>
+      <path d="M10 36 H60"/>
+      <path d="M10 46 H64"/>
+      <path d="M10 56 H54"/>
+      <path d="M10 66 H66"/>
+    </g>
+    <g fill="#2A7A5C">
+      <circle cx="6" cy="26" r="1.4"/>
+      <circle cx="6" cy="36" r="1.4"/>
+      <circle cx="6" cy="46" r="1.4"/>
+      <circle cx="6" cy="56" r="1.4"/>
+      <circle cx="6" cy="66" r="1.4"/>
+    </g>
+    <!-- answer line -->
+    <path d="M10 78 H74" stroke="#7FD944" stroke-width="2" stroke-linecap="round"/>
+    <text x="74" y="78" font-family="JetBrains Mono, ui-monospace, monospace" font-size="5" fill="#2A7A5C" letter-spacing="0.8" text-anchor="end">ANS</text>
+  </g>
+
+  <!-- Status footer -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" letter-spacing="1" fill="#0E2A2F" opacity="0.55">
+    <text x="12" y="132">HALLUC &lt;1.2%</text>
+    <text x="92" y="132">CITE 100%</text>
+    <text x="228" y="132" text-anchor="end" fill="#2A7A5C">PGVECTOR</text>
+  </g>
+</svg>

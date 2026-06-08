@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <g stroke="#0E2A2F" stroke-width="0.4" opacity="0.06">
+    <path d="M0 35 H240 M0 70 H240 M0 105 H240"/>
+    <path d="M48 0 V140 M96 0 V140 M144 0 V140 M192 0 V140"/>
+  </g>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.5" letter-spacing="1" fill="#0E2A2F" opacity="0.6">
+    <text x="12" y="14">vision ▸ frame 02847</text>
+    <text x="228" y="14" text-anchor="end" fill="#2A7A5C">60 FPS</text>
+  </g>
+
+  <!-- Viewport frame -->
+  <g stroke="#0E2A2F" stroke-width="0.8" opacity="0.55" fill="none">
+    <path d="M12 22 V18 H18"/>
+    <path d="M222 18 H228 V22"/>
+    <path d="M12 108 V112 H18"/>
+    <path d="M228 108 V112 H222"/>
+  </g>
+
+  <!-- Background grid lines (scanline) -->
+  <g stroke="#7FD944" stroke-width="0.4" opacity="0.12">
+    <path d="M16 32 H224"/>
+    <path d="M16 48 H224"/>
+    <path d="M16 64 H224"/>
+    <path d="M16 80 H224"/>
+    <path d="M16 96 H224"/>
+  </g>
+
+  <!-- Detection boxes -->
+  <g fill="none" stroke="#2A7A5C" stroke-width="1.2">
+    <rect x="28" y="36" width="50" height="38" rx="2"/>
+    <rect x="92" y="28" width="46" height="46" rx="2"/>
+    <rect x="156" y="44" width="56" height="34" rx="2"/>
+  </g>
+
+  <!-- Tracker corners on boxes (callouts) -->
+  <g fill="#7FD944">
+    <rect x="26" y="34" width="4" height="4"/>
+    <rect x="74" y="34" width="4" height="4"/>
+    <rect x="26" y="72" width="4" height="4"/>
+    <rect x="74" y="72" width="4" height="4"/>
+  </g>
+
+  <!-- Detection labels -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" letter-spacing="0.5" fill="#FFFFFF">
+    <rect x="28" y="26" width="44" height="10" fill="#2A7A5C"/>
+    <text x="30" y="33">obj 0.97</text>
+    <rect x="92" y="18" width="44" height="10" fill="#2A7A5C"/>
+    <text x="94" y="25">obj 0.94</text>
+    <rect x="156" y="34" width="44" height="10" fill="#2A7A5C"/>
+    <text x="158" y="41">obj 0.91</text>
+  </g>
+
+  <!-- OCR text region with word boxes -->
+  <g transform="translate(0 86)">
+    <g stroke="#0E2A2F" stroke-width="0.5" opacity="0.42">
+      <path d="M28 6 H204"/>
+      <path d="M28 14 H178"/>
+    </g>
+    <g fill="none" stroke="#7FD944" stroke-width="0.9">
+      <rect x="28" y="0" width="28" height="10" rx="1"/>
+      <rect x="62" y="0" width="20" height="10" rx="1"/>
+      <rect x="88" y="0" width="36" height="10" rx="1"/>
+      <rect x="130" y="0" width="22" height="10" rx="1"/>
+    </g>
+  </g>
+
+  <!-- Status footer -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" letter-spacing="1" fill="#0E2A2F" opacity="0.6">
+    <text x="12" y="132">OCR · DETECT · CLASSIFY</text>
+    <text x="228" y="132" text-anchor="end" fill="#2A7A5C">mAP 91.8</text>
+  </g>
+</svg>

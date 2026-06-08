@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <defs>
+    <radialGradient id="a-hub" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#7FD944"/>
+      <stop offset="100%" stop-color="#2A7A5C"/>
+    </radialGradient>
+    <filter id="a-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Micro grid -->
+  <g stroke="#0E2A2F" stroke-width="0.4" opacity="0.06">
+    <path d="M0 35 H240 M0 70 H240 M0 105 H240"/>
+    <path d="M48 0 V140 M96 0 V140 M144 0 V140 M192 0 V140"/>
+  </g>
+
+  <!-- Title -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.5" letter-spacing="1" fill="#0E2A2F" opacity="0.6">
+    <text x="12" y="16">agent.graph ▸ 6 nodes</text>
+    <text x="228" y="16" text-anchor="end" fill="#2A7A5C">ACTIVE</text>
+  </g>
+  <circle cx="216" cy="14" r="1.8" fill="#2A7A5C">
+    <animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite"/>
+  </circle>
+
+  <!-- Concentric ring -->
+  <g fill="none" stroke="#2A7A5C" stroke-width="0.5" opacity="0.22">
+    <circle cx="120" cy="76" r="32"/>
+    <circle cx="120" cy="76" r="46" stroke-dasharray="2 4"/>
+  </g>
+
+  <!-- Edges -->
+  <g stroke="#2A7A5C" stroke-width="0.8" opacity="0.5">
+    <path d="M120 76 L120 40"/>
+    <path d="M120 76 L120 112"/>
+    <path d="M120 76 L78 76"/>
+    <path d="M120 76 L162 76"/>
+    <path d="M120 76 L88 50"/>
+    <path d="M120 76 L152 50"/>
+  </g>
+  <!-- Dashed peer links -->
+  <g stroke="#2A7A5C" stroke-width="0.5" stroke-dasharray="2 3" opacity="0.3" fill="none">
+    <path d="M88 50 L152 50"/>
+    <path d="M78 76 L88 50"/>
+    <path d="M162 76 L152 50"/>
+  </g>
+
+  <!-- Traffic pulse -->
+  <circle r="1.6" fill="#7FD944" filter="url(#a-glow)">
+    <animateMotion dur="2.2s" repeatCount="indefinite" path="M120 76 L162 76"/>
+  </circle>
+  <circle r="1.6" fill="#7FD944" filter="url(#a-glow)">
+    <animateMotion dur="2.8s" repeatCount="indefinite" path="M120 76 L120 40"/>
+  </circle>
+
+  <!-- Hub -->
+  <circle cx="120" cy="76" r="10" fill="url(#a-hub)" filter="url(#a-glow)"/>
+  <circle cx="120" cy="76" r="14" fill="#7FD944" opacity="0.12"/>
+
+  <!-- Satellites -->
+  <g>
+    <circle cx="120" cy="40" r="6" fill="#FFFFFF" stroke="#2A7A5C" stroke-width="1.1"/>
+    <path d="M117 40 H123 M120 37 V43" stroke="#2A7A5C" stroke-width="1"/>
+
+    <circle cx="120" cy="112" r="6" fill="#FFFFFF" stroke="#2A7A5C" stroke-width="1.1"/>
+    <path d="M117 110 H123 M117 112 H121 M117 114 H123" stroke="#2A7A5C" stroke-width="0.7"/>
+
+    <circle cx="78" cy="76" r="5" fill="#FFFFFF" stroke="#2A7A5C" stroke-width="1.1"/>
+    <path d="M75 75 L77 75 L78 73 L80 76 L78 79 L77 77 L75 77 Z" fill="#2A7A5C"/>
+
+    <circle cx="162" cy="76" r="5" fill="#FFFFFF" stroke="#2A7A5C" stroke-width="1.1"/>
+    <path d="M159 73 H165 V79 H159 Z M159 75 H165" stroke="#2A7A5C" stroke-width="0.6" fill="none"/>
+
+    <circle cx="88" cy="50" r="4" fill="#FFFFFF" stroke="#4FB07A" stroke-width="0.9"/>
+    <circle cx="152" cy="50" r="4" fill="#FFFFFF" stroke="#4FB07A" stroke-width="0.9"/>
+  </g>
+
+  <!-- Status footer -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" letter-spacing="1" fill="#0E2A2F" opacity="0.55">
+    <text x="12" y="132">TASKS 847</text>
+    <text x="64" y="132">SUCCESS 94.7%</text>
+    <text x="148" y="132">HOPS 3.4</text>
+    <text x="228" y="132" text-anchor="end" fill="#2A7A5C">v4</text>
+  </g>
+</svg>

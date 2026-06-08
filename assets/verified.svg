@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 480" width="600" height="480">
+  <defs>
+    <linearGradient id="v-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0F2A2F"/>
+      <stop offset="100%" stop-color="#06161A"/>
+    </linearGradient>
+    <linearGradient id="v-strip" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A3C42"/>
+      <stop offset="100%" stop-color="#08191D"/>
+    </linearGradient>
+    <radialGradient id="v-core" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#7FD944"/>
+      <stop offset="100%" stop-color="#2A7A5C"/>
+    </radialGradient>
+    <radialGradient id="v-axis-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%"  stop-color="#7FD944" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#7FD944" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="600" height="480" fill="url(#v-bg)"/>
+
+  <!-- ── Top status bar ─────────────────── -->
+  <rect x="0" y="0" width="600" height="40" fill="url(#v-strip)"/>
+  <path d="M0 40 H600" stroke="#7FD944" stroke-width="0.6" opacity="0.2"/>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="10" letter-spacing="1.5">
+    <text x="20" y="25" fill="#7FD944">SPIRAL.EVAL.SUITE</text>
+    <text x="148" y="25" fill="#7B8B8E">v2.4.1 · build 1847</text>
+    <text x="316" y="25" fill="#B8E0A8">RUN sl-eval-9c2f</text>
+    <text x="580" y="25" fill="#B8E0A8" text-anchor="end">PASS · 847 / 863</text>
+  </g>
+
+  <!-- Soft halo behind the plate -->
+  <circle cx="300" cy="240" r="180" fill="url(#v-axis-glow)"/>
+
+  <!-- ── Eval plate ──────────────────── -->
+  <g transform="translate(300 240)">
+
+    <!-- Concentric rings -->
+    <g fill="none" stroke="#7FD944" stroke-width="0.8" opacity="0.35">
+      <circle r="40"/>
+      <circle r="80" stroke-dasharray="2 5"/>
+      <circle r="120"/>
+      <circle r="160" stroke-dasharray="2 5"/>
+    </g>
+
+    <!-- Cross-hair axes -->
+    <g stroke="#7FD944" stroke-width="0.6" opacity="0.3">
+      <path d="M-160 0 H160"/>
+      <path d="M0 -160 V160"/>
+      <path d="M-113 -113 L113 113" opacity="0.5"/>
+      <path d="M-113 113 L113 -113" opacity="0.5"/>
+    </g>
+
+    <!-- Tick marks at outer ring -->
+    <g stroke="#7FD944" stroke-width="0.8" opacity="0.55">
+      <path d="M0 -160 V-152"/>
+      <path d="M0  160 V 152"/>
+      <path d="M-160 0 H-152"/>
+      <path d="M 160 0 H 152"/>
+      <path d="M113 -113 L107 -107"/>
+      <path d="M-113 -113 L-107 -107"/>
+      <path d="M113 113 L107 107"/>
+      <path d="M-113 113 L-107 107"/>
+    </g>
+
+    <!-- Range labels -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" fill="#7B8B8E" opacity="0.55" letter-spacing="1">
+      <text x="44" y="-3">40</text>
+      <text x="84" y="-3">80</text>
+      <text x="124" y="-3">120</text>
+      <text x="164" y="-3">160</text>
+    </g>
+
+    <!-- Quadrant labels -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" fill="#B8E0A8" letter-spacing="1.4" text-anchor="middle">
+      <text x="0" y="-172">ACCURACY</text>
+      <text x="0" y="183">LATENCY</text>
+      <text x="-172" y="3">DRIFT</text>
+      <text x="172" y="3">COST</text>
+    </g>
+
+    <!-- Performance polygon — what the model actually scores -->
+    <path d="M0 -132 L100 -28 L74 90 L-92 76 L-110 -40 Z"
+          fill="#7FD944" fill-opacity="0.12"
+          stroke="#7FD944" stroke-width="1.4"
+          stroke-linejoin="round"/>
+
+    <!-- Polygon vertices -->
+    <g fill="#7FD944">
+      <circle cx="0"    cy="-132" r="3.2"/>
+      <circle cx="100"  cy="-28"  r="3.2"/>
+      <circle cx="74"   cy="90"   r="3.2"/>
+      <circle cx="-92"  cy="76"   r="3.2"/>
+      <circle cx="-110" cy="-40"  r="3.2"/>
+    </g>
+    <g fill="#7FD944" opacity="0.18">
+      <circle cx="0"    cy="-132" r="9"/>
+      <circle cx="100"  cy="-28"  r="9"/>
+      <circle cx="74"   cy="90"   r="9"/>
+      <circle cx="-92"  cy="76"   r="9"/>
+      <circle cx="-110" cy="-40"  r="9"/>
+    </g>
+
+    <!-- Vertex labels (axes) -->
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" letter-spacing="0.8" fill="#B8E0A8">
+      <text x="6" y="-138" >96.2</text>
+      <text x="106" y="-32">148ms</text>
+      <text x="78" y="106"  >0.014σ</text>
+      <text x="-128" y="92" >$0.42</text>
+      <text x="-148" y="-44">2.3×</text>
+    </g>
+
+    <!-- Center hub -->
+    <circle r="6" fill="url(#v-core)"/>
+    <circle r="2" fill="#0E2A2F"/>
+    <g stroke="#7FD944" stroke-width="0.8" opacity="0.9">
+      <path d="M-12 0 H-6"/>
+      <path d="M6 0 H12"/>
+      <path d="M0 -12 V-6"/>
+      <path d="M0 6 V12"/>
+    </g>
+  </g>
+
+  <!-- Corner brackets -->
+  <g stroke="#7FD944" stroke-width="0.8" fill="none" opacity="0.42">
+    <path d="M52 58 V70 H64"/>
+    <path d="M548 58 V70 H536"/>
+    <path d="M52 422 V410 H64"/>
+    <path d="M548 422 V410 H536"/>
+  </g>
+
+  <!-- ── Bottom metric strip ─────────────────── -->
+  <rect x="0" y="436" width="600" height="44" fill="url(#v-strip)"/>
+  <path d="M0 436 H600" stroke="#7FD944" stroke-width="0.6" opacity="0.2"/>
+
+  <g font-family="JetBrains Mono, ui-monospace, monospace" letter-spacing="1.4">
+    <text x="24" y="454" fill="#7B8B8E" font-size="8.5">ACCURACY</text>
+    <text x="24" y="470" fill="#B8E0A8" font-size="13" font-weight="500" letter-spacing="0.8" font-family="Clash Grotesk, Inter, sans-serif">96.2%</text>
+
+    <path d="M118 436 V480" stroke="#7FD944" stroke-width="0.4" opacity="0.18"/>
+
+    <text x="138" y="454" fill="#7B8B8E" font-size="8.5">P99 LATENCY</text>
+    <text x="138" y="470" fill="#B8E0A8" font-size="13" font-weight="500" letter-spacing="0.8" font-family="Clash Grotesk, Inter, sans-serif">148ms</text>
+
+    <path d="M252 436 V480" stroke="#7FD944" stroke-width="0.4" opacity="0.18"/>
+
+    <text x="270" y="454" fill="#7B8B8E" font-size="8.5">DRIFT (σ)</text>
+    <text x="270" y="470" fill="#B8E0A8" font-size="13" font-weight="500" letter-spacing="0.8" font-family="Clash Grotesk, Inter, sans-serif">0.014</text>
+
+    <path d="M362 436 V480" stroke="#7FD944" stroke-width="0.4" opacity="0.18"/>
+
+    <text x="380" y="454" fill="#7B8B8E" font-size="8.5">UPTIME 30D</text>
+    <text x="380" y="470" fill="#7FD944" font-size="13" font-weight="500" letter-spacing="0.8" font-family="Clash Grotesk, Inter, sans-serif">99.97%</text>
+
+    <path d="M478 436 V480" stroke="#7FD944" stroke-width="0.4" opacity="0.18"/>
+
+    <text x="496" y="454" fill="#7B8B8E" font-size="8.5">EVALS PASS</text>
+    <text x="496" y="470" fill="#7FD944" font-size="13" font-weight="500" letter-spacing="0.8" font-family="Clash Grotesk, Inter, sans-serif">847/863</text>
+  </g>
+</svg>
