@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 140" width="240" height="140">
+  <defs>
+    <linearGradient id="f-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD944" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#7FD944" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="f-line" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4FB07A"/>
+      <stop offset="100%" stop-color="#7FD944"/>
+    </linearGradient>
+    <filter id="f-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.2"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Micro grid -->
+  <g stroke="#0E2A2F" stroke-width="0.4" opacity="0.06">
+    <path d="M0 35 H240 M0 70 H240 M0 105 H240"/>
+    <path d="M48 0 V140 M96 0 V140 M144 0 V140 M192 0 V140"/>
+  </g>
+
+  <!-- Title row -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6.5" letter-spacing="1" fill="#0E2A2F" opacity="0.6">
+    <text x="12" y="14">forecast ▸ 30d</text>
+  </g>
+  <g font-family="Clash Grotesk, Inter, sans-serif">
+    <text x="12" y="32" font-size="15" fill="#0E2A2F" font-weight="500" letter-spacing="-0.4">2.3<tspan font-size="9" fill="#7B8B8E">× ROI</tspan></text>
+    <text x="56" y="32" font-size="7" fill="#2A7A5C" font-family="JetBrains Mono, ui-monospace, monospace" letter-spacing="0.5">▲ +42%</text>
+  </g>
+
+  <!-- Y axis labels -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" fill="#0E2A2F" opacity="0.4" text-anchor="end">
+    <text x="22" y="58">100</text>
+    <text x="22" y="84">50</text>
+    <text x="22" y="110">0</text>
+  </g>
+
+  <!-- Gridlines -->
+  <g stroke="#0E2A2F" stroke-width="0.4" opacity="0.08">
+    <path d="M26 56 H224"/>
+    <path d="M26 82 H224"/>
+    <path d="M26 108 H224"/>
+  </g>
+
+  <!-- Confidence band (forecast region right half) -->
+  <path d="M124 64 L148 56 L172 50 L196 44 L220 38 L220 88 L196 80 L172 82 L148 78 L124 84 Z"
+        fill="#7FD944" opacity="0.08"/>
+
+  <!-- Area fill (history) -->
+  <path d="M26 96 L52 88 L78 92 L104 78 L124 72 L124 108 L26 108 Z" fill="url(#f-area)"/>
+
+  <!-- History line -->
+  <path d="M26 96 L52 88 L78 92 L104 78 L124 72"
+        fill="none" stroke="url(#f-line)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" filter="url(#f-glow)"/>
+
+  <!-- Forecast dashed -->
+  <path d="M124 72 L148 64 L172 58 L196 50 L220 44"
+        fill="none" stroke="#7FD944" stroke-width="1.4" stroke-dasharray="3 3" stroke-linecap="round"/>
+
+  <!-- Vertical "now" divider -->
+  <path d="M124 40 V112" stroke="#2A7A5C" stroke-width="0.6" stroke-dasharray="1 2" opacity="0.6"/>
+  <text x="125" y="46" font-family="JetBrains Mono, ui-monospace, monospace" font-size="5.5" fill="#2A7A5C" letter-spacing="0.8">NOW</text>
+
+  <!-- Endpoint glow -->
+  <circle cx="220" cy="44" r="3" fill="#7FD944" filter="url(#f-glow)"/>
+  <circle cx="220" cy="44" r="6" fill="#7FD944" opacity="0.22"/>
+
+  <!-- History dots -->
+  <g fill="#4FB07A">
+    <circle cx="52"  cy="88" r="1.4"/>
+    <circle cx="78"  cy="92" r="1.4"/>
+    <circle cx="104" cy="78" r="1.4"/>
+    <circle cx="124" cy="72" r="1.6"/>
+  </g>
+
+  <!-- Status footer -->
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="6" letter-spacing="1" fill="#0E2A2F" opacity="0.55">
+    <text x="12" y="132">MAE ↓ 42%</text>
+    <text x="76" y="132">SCALE 1M/D</text>
+    <text x="148" y="132">P50/P90</text>
+    <text x="228" y="132" text-anchor="end" fill="#2A7A5C">XGBOOST</text>
+  </g>
+</svg>

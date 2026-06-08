@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" width="480" height="480">
+  <defs>
+    <linearGradient id="b-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1A3C42"/>
+      <stop offset="100%" stop-color="#06161A"/>
+    </linearGradient>
+    <linearGradient id="b-front" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E8EEE3"/>
+    </linearGradient>
+    <linearGradient id="b-second" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#DCE5D2"/>
+      <stop offset="100%" stop-color="#B8E0A8"/>
+    </linearGradient>
+    <linearGradient id="b-third" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#7FD944"/>
+      <stop offset="100%" stop-color="#4FB07A"/>
+    </linearGradient>
+    <linearGradient id="b-fourth" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2A7A5C"/>
+      <stop offset="100%" stop-color="#1F4E40"/>
+    </linearGradient>
+    <filter id="b-shadow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="6"/>
+      <feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="480" height="480" fill="url(#b-bg)"/>
+
+  <!-- Top chrome -->
+  <rect x="0" y="0" width="480" height="32" fill="#0A1E22"/>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="9" letter-spacing="1.4">
+    <text x="20" y="20" fill="#7FD944">engagement.stack</text>
+    <text x="460" y="20" fill="#7B8B8E" text-anchor="end">4 tiers · pick one</text>
+  </g>
+
+  <!-- Micro grid -->
+  <g stroke="#7FD944" stroke-width="0.4" opacity="0.06">
+    <path d="M0 120 H480 M0 240 H480 M0 360 H480"/>
+    <path d="M120 32 V480 M240 32 V480 M360 32 V480"/>
+  </g>
+
+  <!-- Stack of cards, perspective from back -->
+  <!-- L4 — back -->
+  <g transform="translate(110 102)" opacity="0.65">
+    <rect x="0" y="0" width="260" height="76" rx="14" fill="url(#b-fourth)" stroke="#0E2A2F" stroke-width="0.6"/>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="1.2">
+      <text x="20" y="22" fill="#B8E0A8">L4 · RETAINED POD</text>
+      <text x="240" y="22" fill="#B8E0A8" text-anchor="end" opacity="0.7">ongoing</text>
+    </g>
+    <g font-family="Clash Grotesk, Inter, sans-serif" font-size="12" fill="#FFFFFF" font-weight="500" letter-spacing="-0.2">
+      <text x="20" y="44">1–3 days/wk · senior</text>
+    </g>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="0.6" fill="#B8E0A8" opacity="0.75">
+      <text x="20" y="62">▸ evals · fine‑tunes · incidents</text>
+    </g>
+  </g>
+
+  <!-- L3 -->
+  <g transform="translate(95 162)" opacity="0.85">
+    <rect x="0" y="0" width="290" height="82" rx="14" fill="url(#b-third)" stroke="#0E2A2F" stroke-width="0.6"/>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="1.2">
+      <text x="22" y="22" fill="#0E2A2F">L3 · FIXED-SCOPE BUILD</text>
+      <text x="268" y="22" fill="#0E2A2F" text-anchor="end" opacity="0.65">6–12 wks</text>
+    </g>
+    <g font-family="Clash Grotesk, Inter, sans-serif" font-size="13" fill="#0E2A2F" font-weight="500" letter-spacing="-0.2">
+      <text x="22" y="46">Production system, shipped</text>
+    </g>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="0.6" fill="#0E2A2F" opacity="0.7">
+      <text x="22" y="64">▸ weekly demos · weekly invoices</text>
+    </g>
+  </g>
+
+  <!-- L2 -->
+  <g transform="translate(80 226)" opacity="0.95">
+    <rect x="0" y="0" width="320" height="88" rx="14" fill="url(#b-second)" stroke="#0E2A2F" stroke-width="0.7"/>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="1.2">
+      <text x="22" y="22" fill="#0E2A2F">L2 · DISCOVERY SPRINT</text>
+      <text x="298" y="22" fill="#0E2A2F" text-anchor="end" opacity="0.6">2 wks · fixed</text>
+    </g>
+    <g font-family="Clash Grotesk, Inter, sans-serif" font-size="14" fill="#0E2A2F" font-weight="500" letter-spacing="-0.2">
+      <text x="22" y="48">Working prototype + scope</text>
+    </g>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8" letter-spacing="0.6" fill="#0E2A2F" opacity="0.7">
+      <text x="22" y="68">▸ validates scope before commit</text>
+    </g>
+  </g>
+
+  <!-- L1 — front (highlighted: discovery call) -->
+  <g transform="translate(60 296)" filter="url(#b-shadow)">
+    <rect x="0" y="0" width="360" height="108" rx="16" fill="url(#b-front)" stroke="#0E2A2F" stroke-width="1.2"/>
+    <!-- chrome bar -->
+    <rect x="0" y="0" width="360" height="22" rx="16" fill="#0E2A2F"/>
+    <rect x="0" y="10" width="360" height="12" fill="#0E2A2F"/>
+    <g fill="#7FD944">
+      <circle cx="14" cy="11" r="2"/>
+      <circle cx="22" cy="11" r="2"/>
+      <circle cx="30" cy="11" r="2"/>
+    </g>
+    <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="1.2">
+      <text x="44" y="14" fill="#7FD944">L1 · DISCOVERY CALL</text>
+      <text x="346" y="14" fill="#7FD944" text-anchor="end" opacity="0.75">45 MIN · FREE</text>
+    </g>
+
+    <!-- Body -->
+    <g font-family="Clash Grotesk, Inter, sans-serif">
+      <text x="22" y="50" font-size="22" fill="#0E2A2F" font-weight="500" letter-spacing="-0.5">Start here.</text>
+    </g>
+    <g font-family="Inter, sans-serif" font-size="11" fill="#4A6166">
+      <text x="22" y="68">A call to understand the problem.</text>
+      <text x="22" y="82">No deck, no pitch — just questions.</text>
+    </g>
+
+    <!-- Status row -->
+    <g transform="translate(22 90)">
+      <rect x="0" y="0" width="80" height="12" rx="6" fill="#7FD944" opacity="0.18"/>
+      <circle cx="8" cy="6" r="3" fill="#7FD944"/>
+      <text x="16" y="9" font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" fill="#2A7A5C" letter-spacing="1">BOOK NOW →</text>
+    </g>
+    <g transform="translate(108 90)">
+      <text font-family="JetBrains Mono, ui-monospace, monospace" font-size="7.5" letter-spacing="1" fill="#7B8B8E" y="9">scope in 48h · quote in 48h</text>
+    </g>
+  </g>
+
+  <!-- Bottom info strip -->
+  <rect x="0" y="448" width="480" height="32" fill="#0A1E22"/>
+  <g font-family="JetBrains Mono, ui-monospace, monospace" font-size="8.5" letter-spacing="1.2">
+    <text x="20" y="468" fill="#7B8B8E">CHOOSE</text>
+    <text x="64" y="468" fill="#B8E0A8">any tier · upgrade later</text>
+    <text x="460" y="468" fill="#7B8B8E" text-anchor="end">NO HOURLY BILLING</text>
+  </g>
+</svg>
