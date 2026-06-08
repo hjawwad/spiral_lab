@@ -73,12 +73,14 @@
       <h1 class="display display-xxl">Every system, <em>shipped.</em></h1>
     </div>
     <div class="filter-row">
-      <button class="btn btn-secondary is-active" aria-current="true">All</button>
-      <button class="btn btn-secondary">Agents</button>
-      <button class="btn btn-secondary">NLP</button>
-      <button class="btn btn-secondary">ML</button>
-      <button class="btn btn-secondary">Vision</button>
-      <button class="btn btn-secondary">Infra</button>
+      <button class="btn btn-secondary is-active" type="button" aria-current="true" data-filter="all">All</button>
+      <button class="btn btn-secondary" type="button" data-filter="agents">Agents</button>
+      <button class="btn btn-secondary" type="button" data-filter="nlp">NLP</button>
+      <button class="btn btn-secondary" type="button" data-filter="ml">ML</button>
+      <button class="btn btn-secondary" type="button" data-filter="vision">Vision</button>
+      <button class="btn btn-secondary" type="button" data-filter="infra">Infra</button>
+      <button class="btn btn-secondary" type="button" data-filter="growth">Growth</button>
+      <button class="btn btn-secondary" type="button" data-filter="mobile">Mobile</button>
     </div>
   </div>
 </section>
@@ -91,7 +93,7 @@
   <div class="container">
     <div class="services-grid">
 
-      <a href="#agents" class="svc-card" id="agents">
+      <a href="mailto:jawwad@spirallab.co?subject=Autonomous%20Agents" class="svc-card" id="agents" data-cat="agents">
         <span class="svc-num">01</span>
         <div class="svc-icon"><svg><use href="#i-network"/></svg></div>
         <h3 class="svc-title">Autonomous Agents</h3>
@@ -100,7 +102,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#dialog" class="svc-card" id="dialog">
+      <a href="mailto:jawwad@spirallab.co?subject=Conversational%20AI" class="svc-card" id="dialog" data-cat="nlp">
         <span class="svc-num">02</span>
         <div class="svc-icon"><svg><use href="#i-message"/></svg></div>
         <h3 class="svc-title">Conversational AI</h3>
@@ -109,7 +111,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#forecast" class="svc-card" id="forecast">
+      <a href="mailto:jawwad@spirallab.co?subject=Predictive%20ML" class="svc-card" id="forecast" data-cat="ml">
         <span class="svc-num">03</span>
         <div class="svc-icon"><svg><use href="#i-chart"/></svg></div>
         <h3 class="svc-title">Predictive ML</h3>
@@ -118,7 +120,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#rag" class="svc-card" id="rag">
+      <a href="mailto:jawwad@spirallab.co?subject=RAG%20and%20Knowledge" class="svc-card" id="rag" data-cat="nlp">
         <span class="svc-num">04</span>
         <div class="svc-icon"><svg><use href="#i-database"/></svg></div>
         <h3 class="svc-title">RAG &amp; Knowledge</h3>
@@ -127,7 +129,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#vision" class="svc-card" id="vision">
+      <a href="mailto:jawwad@spirallab.co?subject=Computer%20Vision" class="svc-card" id="vision" data-cat="vision">
         <span class="svc-num">05</span>
         <div class="svc-icon"><svg><use href="#i-eye"/></svg></div>
         <h3 class="svc-title">Computer Vision</h3>
@@ -136,7 +138,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#eval" class="svc-card" id="eval">
+      <a href="mailto:jawwad@spirallab.co?subject=Evaluation%20Suites" class="svc-card" id="eval" data-cat="infra">
         <span class="svc-num">06</span>
         <div class="svc-icon"><svg><use href="#i-shield"/></svg></div>
         <h3 class="svc-title">Evaluation Suites</h3>
@@ -145,7 +147,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#infra" class="svc-card" id="infra">
+      <a href="mailto:jawwad@spirallab.co?subject=MLOps%20and%20Infra" class="svc-card" id="infra" data-cat="infra">
         <span class="svc-num">07</span>
         <div class="svc-icon"><svg><use href="#i-server"/></svg></div>
         <h3 class="svc-title">MLOps &amp; Infra</h3>
@@ -154,7 +156,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#custom" class="svc-card" id="custom">
+      <a href="mailto:jawwad@spirallab.co?subject=Custom%20Builds" class="svc-card" id="custom" data-cat="infra">
         <span class="svc-num">08</span>
         <div class="svc-icon"><svg><use href="#i-cpu"/></svg></div>
         <h3 class="svc-title">Custom Builds</h3>
@@ -163,7 +165,7 @@
         <span class="svc-cta">Discuss project <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="geo.html" class="svc-card" id="geo">
+      <a href="geo.html" class="svc-card" id="geo" data-cat="growth">
         <span class="svc-num">09</span>
         <div class="svc-icon"><svg><use href="#i-search"/></svg></div>
         <h3 class="svc-title">Generative Engine Optimization</h3>
@@ -172,7 +174,7 @@
         <span class="svc-cta">View capability <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="mailto:jawwad@spirallab.co?subject=HIPAA-compliant%20AI" class="svc-card" id="hipaa">
+      <a href="mailto:jawwad@spirallab.co?subject=HIPAA-compliant%20AI" class="svc-card" id="hipaa" data-cat="infra">
         <span class="svc-num">10</span>
         <div class="svc-icon"><svg><use href="#i-shield"/></svg></div>
         <h3 class="svc-title">HIPAA‑Compliant AI</h3>
@@ -181,7 +183,7 @@
         <span class="svc-cta">Discuss compliance <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="mailto:jawwad@spirallab.co?subject=AI%20mobile%20app" class="svc-card" id="mobile">
+      <a href="mailto:jawwad@spirallab.co?subject=AI%20mobile%20app" class="svc-card" id="mobile" data-cat="mobile">
         <span class="svc-num">11</span>
         <div class="svc-icon"><svg><use href="#i-mobile"/></svg></div>
         <h3 class="svc-title">AI Mobile Apps</h3>
@@ -207,7 +209,7 @@
 
     <div class="services-grid">
 
-      <a href="#" class="svc-card">
+      <a href="mailto:jawwad@spirallab.co?subject=Case%20study%20request" class="svc-card">
         <span class="svc-num">01</span>
         <div class="svc-icon"><svg><use href="#i-message"/></svg></div>
         <h3 class="svc-title">Wellbeing Wizard</h3>
@@ -216,7 +218,7 @@
         <span class="svc-cta">Case study <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#" class="svc-card">
+      <a href="mailto:jawwad@spirallab.co?subject=Case%20study%20request" class="svc-card">
         <span class="svc-num">02</span>
         <div class="svc-icon"><svg><use href="#i-database"/></svg></div>
         <h3 class="svc-title">UK Public Affairs Platform</h3>
@@ -225,7 +227,7 @@
         <span class="svc-cta">Case study <svg><use href="#i-arrow"/></svg></span>
       </a>
 
-      <a href="#" class="svc-card">
+      <a href="mailto:jawwad@spirallab.co?subject=Case%20study%20request" class="svc-card">
         <span class="svc-num">03</span>
         <div class="svc-icon"><svg><use href="#i-chart"/></svg></div>
         <h3 class="svc-title">Lynx Flow Health</h3>
@@ -309,10 +311,10 @@
         <p>Spiral Lab operates as a confidential engineering partner. All client work is covered by mutual NDA — metrics and case studies are anonymized or published with explicit client permission. Code, weights, and model artifacts are work‑for‑hire — owned by the client.</p>
       </div>
       <div class="footer-disclaimer-legal">
-        <a href="#">MSA</a>
-        <a href="#">Privacy</a>
-        <a href="#">Security</a>
-        <a href="#">DPA</a>
+        <a href="mailto:jawwad@spirallab.co?subject=Request%3A%20MSA">MSA</a>
+        <a href="mailto:jawwad@spirallab.co?subject=Privacy%20policy">Privacy</a>
+        <a href="mailto:jawwad@spirallab.co?subject=Security%20overview">Security</a>
+        <a href="mailto:jawwad@spirallab.co?subject=Request%3A%20DPA">DPA</a>
       </div>
     </div>
     <div class="footer-meta">
@@ -384,6 +386,23 @@
     window.addEventListener('resize', () => { if (window.innerWidth >= 900) setMenu(false); });
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
   }
+
+  // Capability filter
+  const filterBtns = document.querySelectorAll('.filter-row [data-filter]');
+  const catalogCards = document.querySelectorAll('.services-grid .svc-card[data-cat]');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      filterBtns.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('is-active', on);
+        if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      });
+      catalogCards.forEach(c => {
+        c.style.display = (f === 'all' || c.dataset.cat === f) ? '' : 'none';
+      });
+    });
+  });
 })();
 </script>
 </body>
